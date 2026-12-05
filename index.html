@@ -385,7 +385,7 @@ footer .fm{width:150px;aspect-ratio:480/448;margin:0 auto;background:var(--mono)
 
   // BACKGROUND MUSIC: put your audio file (MP3) in the same folder as this page and write its name here.
   // Example: var MUSIC_SRC='music.mp3';   Leave '' to keep the music button hidden.
-  var MUSIC_SRC='';
+  var MUSIC_SRC='music.mp3';
   var bgm=null,wantMusic=false,mb=$('music');
   function musicUi(on){mb.classList.toggle('on',on);mb.setAttribute('aria-pressed',on?'true':'false')}
   function playMusic(){if(!bgm)return;var r=bgm.play();wantMusic=true;musicUi(true);if(r&&r.catch)r.catch(function(){wantMusic=false;musicUi(false)})}
