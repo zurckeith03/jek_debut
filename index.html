@@ -70,7 +70,7 @@ summary small{display:block;font:400 .82rem var(--fb);color:var(--muted)}
 details ol{margin:0;padding:0 20px 16px 48px}details li{padding:3px 0}
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
 @media(min-width:560px){.gal{grid-template-columns:repeat(3,1fr)}}
-.ph,.gal img{aspect-ratio:3/4;width:100%;background:#fff;border:8px solid #fff;box-shadow:0 6px 16px rgba(120,60,75,.25);object-fit:cover}
+.ph,.gal img,.trio img{aspect-ratio:3/4;width:100%;background:#fff;border:8px solid #fff;box-shadow:0 6px 16px rgba(120,60,75,.25);object-fit:cover}
 .ph{display:flex;align-items:center;justify-content:center;color:var(--rose);font:1.6rem var(--fd);background:var(--bg)}
 .gal>*:nth-child(odd){transform:rotate(-1.8deg)}.gal>*:nth-child(even){transform:rotate(1.5deg)}
 .notes ol{padding-left:22px}.notes li{margin:0 0 14px}
@@ -143,6 +143,11 @@ footer .fm{width:150px;aspect-ratio:480/448;margin:0 auto;background:var(--mono)
 .music.on{animation:pulse 2.4s infinite}
 .music:not(.on):after{content:"";position:absolute;width:30px;height:2px;background:var(--accent);transform:rotate(-45deg)}
 @media(prefers-reduced-motion:reduce){.music.on{animation:none}}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:560px;margin:40px auto 0}
+.trio .ph,.trio img{border-width:6px;font-size:1.2rem}
+.trio>*:nth-child(1){transform:rotate(-3deg)}
+.trio>*:nth-child(2){transform:translateY(-12px) rotate(1deg)}
+.trio>*:nth-child(3){transform:rotate(3deg)}
 </style>
 </head>
 <body>
@@ -223,6 +228,8 @@ footer .fm{width:150px;aspect-ratio:480/448;margin:0 auto;background:var(--mono)
       <p>Let’s celebrate the beauty of becoming.</p>
       <p>Love,<br>Jecjec</p>
     </div>
+    <!-- 3 photo placeholders. Replace each .ph div with: <img loading="lazy" src="message-1.jpg" alt="Jecjec"> -->
+    <div class="trio"><div class="ph">Photo 1</div><div class="ph">Photo 2</div><div class="ph">Photo 3</div></div>
   </div>
 </section>
 
@@ -279,7 +286,7 @@ footer .fm{width:150px;aspect-ratio:480/448;margin:0 auto;background:var(--mono)
     <h2>Cotillion &amp; Traditions</h2>
     <div class="card center">
       <p class="when">Call time 4:00 PM &middot; Program 5:30 PM</p>
-      <p>Cotillion song: <em>Moon River</em> by Frank Sinatra</p>
+      <p>Cotillion song: <em>Can’t Take My Eyes Off You</em> by Frankie Valli</p>
       <p class="addr">Traditions this evening: 18 Roses, 18 Candles, 18 Treasures, 18 Blue Bills and 18 Shots.</p>
     </div>
   </div>
@@ -310,7 +317,7 @@ footer .fm{width:150px;aspect-ratio:480/448;margin:0 auto;background:var(--mono)
       <li><strong>Dress code.</strong> Kindly dress in your semi-formal attire. Please avoid pink and champagne gold.</li>
       <li><strong>Please arrive on time.</strong> Kindly arrive on time so you won’t miss the beginning of this special chapter.</li>
       <li><strong>Capture the memories.</strong> Feel free to take photos and videos, and help us preserve the beautiful memories of this evening.</li>
-      <li><strong>RSVP.</strong> Kindly confirm your attendance by December 15, 2026 to help us prepare for your arrival.</li>
+      <li><strong>RSVP.</strong> Kindly confirm your attendance by December 20, 2026 to help us prepare for your arrival.</li>
       <li><strong>Gifts are optional.</strong> Your presence is already a gift; your prayers and warm wishes are more than enough. However, if you wish to give a gift, a monetary contribution would be sincerely appreciated as I begin this new chapter of my life. Thank you for your kindness and generosity.</li>
     </ol></div>
   </div>
@@ -320,7 +327,7 @@ footer .fm{width:150px;aspect-ratio:480/448;margin:0 auto;background:var(--mono)
   <div class="wrap center">
     <p class="eyebrow">RSVP</p>
     <h2>Will you join us?</h2>
-    <p class="lead">Kindly respond by <strong>Tuesday, 15 December 2026</strong> so we can prepare for your arrival.</p>
+    <p class="lead">Kindly respond by <strong>Sunday, 20 December 2026</strong> so we can prepare for your arrival.</p>
     <form id="f" novalidate>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="to" id="to">
@@ -351,7 +358,7 @@ footer .fm{width:150px;aspect-ratio:480/448;margin:0 auto;background:var(--mono)
 <script>
 (function(){
   // Paste the Google Apps Script Web App URL here (see rsvp-apps-script.gs). Leave '' until it is ready.
-  var SCRIPT_URL='https://script.google.com/macros/s/AKfycbxPZvgYhykRFOV3J4yFPin1KBiPkdxXpqhEoFhrap9RCDc5rotyVv2qB4D_a8ElUk5t/exec';
+  var SCRIPT_URL='';
   // Program start 5:30 PM Philippine time (UTC+8) = 09:30 UTC. Call time 4:00 PM = 08:00 UTC.
   var START=Date.UTC(2026,11,27,9,30), CALL=Date.UTC(2026,11,27,8,0), HOURS=6;
   var $=function(i){return document.getElementById(i)};
@@ -359,7 +366,7 @@ footer .fm{width:150px;aspect-ratio:480/448;margin:0 auto;background:var(--mono)
 
   // BACKGROUND MUSIC: put your audio file (MP3) in the same folder as this page and write its name here.
   // Example: var MUSIC_SRC='music.mp3';   Leave '' to keep the music button hidden.
-  var MUSIC_SRC='music.mp3';
+  var MUSIC_SRC='';
   var bgm=null,wantMusic=false,mb=$('music');
   function musicUi(on){mb.classList.toggle('on',on);mb.setAttribute('aria-pressed',on?'true':'false')}
   function playMusic(){if(!bgm)return;var r=bgm.play();wantMusic=true;musicUi(true);if(r&&r.catch)r.catch(function(){wantMusic=false;musicUi(false)})}
@@ -372,11 +379,11 @@ footer .fm{width:150px;aspect-ratio:480/448;margin:0 auto;background:var(--mono)
   }
 
   var LISTS=[
-   ['18 Roses','The gentlemen, one rose for each wish','Zildjae Capacia|Prime Cruz|Tito Eddie Alegre|Tito Geronimo Alegre|Tito Bernie Alegre|Tito Robert Alegre|Tito Zaldy Alegre|Kuya Gino Alegre|Uncle Ermin Perez|Uncle Joemar Perez|Kuya Hernan Perez|Tito Jun Leondis|Kenneth Perez|Kuya Christian Perez|Mart Gerald Orbigoso|Zion Kyle Damayo|Kuya Jere Alegre|Papa Emvin Alegre'],
-   ['18 Candles','Guiding lights in her life','Doda Amy Alegre|Zyra Eroles|Arbie Alegre|Charlotte Alegre - Malagkit|Tita Anabelle Laforteza|Tita Rezzie Alegre|Tita Marivic Alegre|Auntie Normie Perez|Geraldine Perez|Miss Rachelle V. Tarang|Jillian Tarang|Janna Perez|Margarette Flores|Wynn Cudiamat|Mia Hernando|Mary Baybay|Jessica Borbon|Pauline Lacabe'],
-   ['18 Treasures','Her treasured relationships','Cheska Rocillo|Janeah Peligo|Maia Ferrer|Ayeezha Sampaga|Princess Amulong|Ennaira Torres|Jacky Mahinay|Angel De Guia|Thifanny Peña|Andrea Olivar|Glene Perlado|Kathleen Cruz|Krislyn Perez|Angel Perez|Lyka Lomitillo|Marvielle Mararagan|Samantha Atienza|Junia Vicedo'],
-   ['18 Blue Bills','','Tita Amparo Patron|Tita Ester|Tito Onie|Tito Isaac Panganiban|Ninong Jeg|Ninang Roselyn Justalero|Ninang Herlene Perez|Ninong Avin Alegre|Ninang Tin Grueso|Tita Cindy Alegre|Tito Renato Aure|Ninong Dennis Panganiban|Tia Luchie Dimapilis|Doda Amy Binalay|Tita Ruby Morados - Labnao|Tita Prescila Bisa|Ninang Monette|Tito Enrie Esguerra'],
-   ['18 Shots','','Zedrick Alegre|Jovi Hernando|Kryztian Pascual|Marius Tibayan|Criss Penales|Jaycee Santelices|Gio Miñoza|Guillian Miñoza|Jorosh Maralang|Lyanah Croox|Mhyca Arceli|Elica Valguna|Clio Garcia|Gabrille Cajes|Merissa Marcelo|Ninalyn Doripa|Gerose Manahan|Elaine Habolin']
+   ['18 Roses','The gentlemen, one rose for each wish','Rafael Perey|Zildjae Capacia|Prime Cruz|Mart Obrigoso|Agustin Maraan|Tito Eddie Alegre|Tito Geronimo Alegre|Tito Bernie Alegre|Tito Zaldy Alegre|Kuya Gino Alegre|Ninong Elizalde Romero|Uncle Ermin Perez|Uncle Joemar Perez|Hernan Perez|Kenneth Perez|Kuya Christian|Kuya Jere Alegre|Papa Emvin Alegre'],
+   ['18 Candles','Guiding lights in her life','Doda Amy Alegre|Zyra Eroles|Arbie Alegre|Tita Normie Perez|Tita Lutchie Dimapilis|Tita Anabelle Laforteza|Geraldine Perez|Tita Rezzie Alegre|Tita Marivic Alegre|Tita Veronica Perez|Jillian Tarang|Janna Perez|Wynn Cudiamat|Mia Hernando|Margarette Flores|Mary Baybay|Jessica Borbon|Pauline Lacabe'],
+   ['18 Treasures','Her treasured relationships','Angel Perez|Krislyn Perez|Lyka Lomitillo|Cheska Rocillo|Ayeezha Sampaga|Princess Amulong|Ennaira Torres|Lyanah Croox|Angela De Guia|Thifanny Peña|Andrea Olivar|Glene Perlado|Kathleen Cruz|Marvielle Mararagan|Samantha Atienza|Junia Vicedo|Nash Laureles|Keir Tabudlong'],
+   ['18 Blue Bills','','Tita Amparo Patron|Tita Imelda Pulgado Bjerndal|Tita Ester Leuthold|Tito Onie Bedua|Tito Isaac Panganiban|Ninang Roselyn Justalero|Ninang Herlene Perez|Ninong Avin Alegre|Ninang Tin Grueso|Tita Cindy Alegre|Tito Renato Aure|Ninong Dennis Panganiban|Doda Amy Binalay|Ate Ruby Morados-Labnao|Tita Prescila Bisa|Tito Nonong Madrazo|Ninang Monette Esguerra|Tito Enrie Esguerra'],
+   ['18 Shots','','Zedrick Alegre|Aaron Alegre|Kryztian Pascual|Marius Tibayan|Criss Penales|Gio Miñoza|Guillian Miñoza|Jorosh Maralang|Jacky Mahinay|Sammer David|Mhyca Arceli|Elica Valguna|Clio Garcia|Zion Damayo|Merissa Marcelo|Ninalyn Doripa|Gerose Manahan|Elaine Habolin']
   ];
   var box=$('lists');
   LISTS.forEach(function(L,i){
